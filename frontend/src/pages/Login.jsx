@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { GoogleLogin } from '@react-oauth/google';
+import {jwtDecode} from "jwt-decode"
+import { useNavigate } from 'react-router-dom';
 
 // Color Palette
 const darkOlive = '#556B2F'; 
@@ -115,19 +118,20 @@ const styles = {
 };
 // --- React Component ---
 const Login = () => {
+    const navigate = useNavigate(); 
  const [email, setEmail] = useState('');
  const [password, setPassword] = useState('');
  const [isButtonHovered, setIsButtonHovered] = useState(false);
  const [isLinkHovered, setIsLinkHovered] = useState(false);
  const handleSubmit = (e) => {
-   e.preventDefault();
-   // Placeholder for actual authentication logic
-   alert(`Attempting login for: ${email}`);
+  e.preventDefault();
+  // Placeholder for actual authentication logic
+  alert(`Attempting login for: ${email}`);
  };
  const handleRegisterClick = (e) => {
-   e.preventDefault();
-   // In a real application, this would use react-router-dom to navigate
-   alert('Navigating to the Register Page...');
+  e.preventDefault();
+  navigate('/register');
+  
  };
  const currentButtonStyle = isButtonHovered 
   ? { ...styles.button, ...styles.buttonHover } 
@@ -188,6 +192,10 @@ const Login = () => {
        <a href="#" style={styles.forgotLink}>Forgot Password?</a>
       </p>
      </form>
+     <GoogleLogin onSuccess={(credentialResponse) =>{
+        console.log(credentialResponse)
+        console.log(jwtDecode(credentialResponse))
+     }} onError={() => console.log("Login Failed")}/>
      {/* --- New Section: Create Account --- */}
      <div style={styles.registerSection}>
        <p>Don't have an account? 
